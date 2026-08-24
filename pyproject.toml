@@ -1,0 +1,28 @@
+[project]
+name = "canvas-mcp"
+version = "0.1.0"
+description = "MCP server for Canvas LMS (courses, assignments, announcements)"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "httpx>=0.28.1",
+    "mcp>=1.26.0",
+    "openpyxl>=3.1.5",
+    "pymupdf>=1.28.0",
+    "pypdf>=6.9.2",
+    "python-docx>=1.2.0",
+    "python-dotenv>=1.2.2",
+    "python-pptx>=1.0.2",
+    "rapidocr-onnxruntime>=1.4.4",
+]
+
+[project.scripts]
+canvas-mcp = "main:mcp.run"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
